@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scilore-mcp"
+version = "0.1.0"
+description = "MCP server for SciLore: let Claude and other agents search and grow your research knowledge base."
+keywords = ["mcp", "model-context-protocol", "research", "papers", "claude", "knowledge-base"]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "SciLore contributors" }]
+dependencies = [
+  # until scilore is on PyPI, install it from the sibling repo / git (see README)
+  "scilore>=0.1",
+  "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+scilore-mcp = "scilore_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scilore_mcp"]
+
+[project.urls]
+Homepage = "https://github.com/sci-lore/scilore-mcp"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]
