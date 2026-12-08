@@ -1,5 +1,7 @@
 # SciLore MCP server
 
+[![PyPI](https://img.shields.io/pypi/v/scilore-mcp)](https://pypi.org/project/scilore-mcp/) [![Python](https://img.shields.io/pypi/pyversions/scilore-mcp)](https://pypi.org/project/scilore-mcp/) [![CI](https://github.com/sci-lore/scilore-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sci-lore/scilore-mcp/actions/workflows/ci.yml)
+
 Lets Claude (or any MCP client) work with your **SciLore** research library: add papers after deep research,
 file them into projects, record benchmark numbers, write notes and ideas, track conference deadlines.
 
