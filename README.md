@@ -33,17 +33,17 @@ Read tools carry `readOnlyHint`, `delete_entity` carries `destructiveHint`, so c
 
 ## Install & connect
 
-Needs the `scilore` core package. Until both are on PyPI, install from checkouts or git:
-
 ```bash
-pip install -e ../scilore-core -e .            # or: pip install "scilore @ git+https://github.com/sci-lore/scilore-core" .
+pip install scilore-mcp                        # pulls in the scilore core; or run it without installing: uvx scilore-mcp
 scilore-mcp --version
 ```
+
+For development, install both from checkouts: `pip install -e ../scilore-core -e ".[dev]"`.
 
 **Claude Code**
 
 ```bash
-claude mcp add scilore -- scilore-mcp --library ~/SciLore --agent claude
+claude mcp add scilore -- uvx scilore-mcp --library ~/SciLore --agent claude
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -52,14 +52,12 @@ claude mcp add scilore -- scilore-mcp --library ~/SciLore --agent claude
 {
   "mcpServers": {
     "scilore": {
-      "command": "/absolute/path/to/.venv/bin/scilore-mcp",
-      "args": ["--library", "/Users/you/SciLore", "--agent", "claude"]
+      "command": "uvx",
+      "args": ["scilore-mcp", "--library", "/Users/you/SciLore", "--agent", "claude"]
     }
   }
 }
 ```
-
-After publishing to PyPI: `uvx scilore-mcp --library ~/SciLore`.
 
 Options: `--library` (or `SCILORE_LIBRARY`), `--agent` (name in the journal, or `SCILORE_AGENT`),
 `--transport stdio|streamable-http`.

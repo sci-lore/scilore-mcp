@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-12-08
 
 * 20 tools: orientation (`library_overview`, `entity_fields`), read, write (`add_papers`, `create_entity`
   with per-type field validation, `add_benchmark_result`, notes, links), safety (`undo` limited to the

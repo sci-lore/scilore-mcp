@@ -12,8 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      # the core lives in its own repo; use its main branch until it is published on PyPI
       - run: uv venv --python ${{ matrix.python }}
-      - run: uv pip install "scilore @ git+https://github.com/sci-lore/scilore-core@main" -e ".[dev]"
+      - run: uv pip install -e ".[dev]"
       - run: uv run ruff check src tests
       - run: uv run pytest -q
